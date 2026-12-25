@@ -287,26 +287,13 @@ footer small{display:block;margin-top:30px;font-size:13px;color:var(--soft);font
   <h2>Garima &amp; Aayush</h2>
   <p class="lead">18 · 01 · 2027</p>
   <p style="margin-top:16px"><a class="cap" href="#hero">Back to the beginning ↑</a></p>
-  <small>Paintings courtesy of the Cleveland Museum of Art, Open Access (CC0). Temple artwork and music made for this invitation.</small>
+  <small>Paintings courtesy of the Cleveland Museum of Art, Open Access (CC0). Temple artwork made for this invitation.</small>
 </footer>
 
-<style>
-#music{position:fixed;right:16px;bottom:16px;z-index:70;display:none;align-items:center;gap:8px;min-height:44px;padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:rgba(251,245,232,.92);color:var(--mar);font:500 11px Jost,sans-serif;letter-spacing:.2em;cursor:pointer;box-shadow:0 8px 20px rgba(62,42,32,.18)}
-#music.show{display:inline-flex}
-#music:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-#music b{font-size:16px;font-weight:400}
-</style>
-<audio id="bgm" src="audio/temple-melody.mp3" loop preload="none"></audio>
-<button id="music" type="button" aria-pressed="false"><b>♫</b><span>MUSIC OFF</span></button>
 <script>
 {
 const gate=document.getElementById('gate');
-const bgm=document.getElementById('bgm'),mb=document.getElementById('music'),ml=mb.querySelector('span');
-const setM=on=>{mb.setAttribute('aria-pressed',on);ml.textContent=on?'MUSIC ON':'MUSIC OFF';mb.setAttribute('aria-label',on?'Pause background music':'Play background music')};
-const playM=()=>{bgm.volume=.7;const p=bgm.play();if(p)p.then(()=>setM(true)).catch(()=>setM(false));else setM(true)};
-mb.addEventListener('click',()=>{if(bgm.paused)playM();else{bgm.pause();setM(false)}});
-setM(false);
-document.getElementById('go').addEventListener('click',()=>{gate.classList.add('open');setTimeout(()=>gate.classList.add('gone'),1450);startBlooms();mb.classList.add('show');playM()});
+document.getElementById('go').addEventListener('click',()=>{gate.classList.add('open');setTimeout(()=>gate.classList.add('gone'),1450);startBlooms()});
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
